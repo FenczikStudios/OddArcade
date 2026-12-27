@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spaceman Jim | Easygoing | Fenczik Studios</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#090913;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,177.7778vh);aspect-ratio:16/9;height:auto;cursor:none;outline:none;touch-action:none}canvas:fullscreen{width:100%;height:100%;object-fit:contain;background:#090913}</style></head>
-<body><canvas width="1280" height="720" tabindex="0" aria-label="Spaceman Jim. Enter for workshop, Enter for new run, N to reset with confirmation, Enter to launch. Move with A and D, Space jumps. Hold S or Down Arrow to crouch. Down and Jump drops through a platform. Hold left click to fire. Choose cards with 1 to 3. In flight use WASD and hold Space. P pauses."></canvas><script src="game.js"></script></body></html>
-
-
-
-
-
-
-
-
-
-
+<style>*{box-sizing:border-box}body{margin:0;background:#090913;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,177.7778vh);aspect-ratio:16/9;height:auto;cursor:none;outline:none;touch-action:none}canvas:fullscreen{width:100%;height:100%;object-fit:contain;background:#090913}</style><link rel="icon" href="../../assets/lantern.webp"><link rel="stylesheet" href="boot.css"><link rel="preload" as="image" href="assets/cover.webp" fetchpriority="high"></head>
+<body><canvas width="1280" height="720" tabindex="0" aria-label="Spaceman Jim. Enter for workshop, Enter for new run, N to reset with confirmation, Enter to launch. Move with A and D, Space jumps. Hold S or Down Arrow to crouch. Down and Jump drops through a platform. Hold left click to fire. Choose cards with 1 to 3. In flight use WASD and hold Space. P pauses."></canvas><div role="region" id="boot" class="spaceLoad" aria-label="Spaceman Jim loading">
+  <div class="panelLoad">
+    <svg aria-hidden="true" viewBox="0 0 128 128" fill="currentColor"><g transform="rotate(36 64 64)"><path fill="#f97585" d="M51 60Q33 66 36 94L54 82H74L92 94Q95 66 77 60Z"/><path fill="#ffe9ae" d="M51 80Q40 43 64 13Q88 43 77 80Z"/><circle cx="64" cy="47" r="10" stroke="#25204c" stroke-width="4"/><path d="M57 86L64 111L71 86Z"/></g><path d="M24 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3zm73 44 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/></svg>
+    <h2>Spaceman Jim</h2>
+    <div class="meterLoad">
+      <div class="loadReadout"><span role="status">Opening the workshop</span><span class="percent" aria-hidden="true">0%</span></div>
+      <div class="trackLoad" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fillLoad"></div></div>
+    </div>
+    <div class="loadLinks"><button hidden>Try again</button><a href="../../#games">Back to the arcade</a></div>
+  </div>
+</div>
+<script src="boot.js" onerror="this.previousElementSibling.querySelector('button').hidden=false;this.previousElementSibling.querySelector('button').onclick=()=>location.reload()"></script>
+<script src="game.js?v=2"></script></body></html>

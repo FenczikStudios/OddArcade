@@ -43,8 +43,8 @@ document.onchange=e=>{if(e.target.dataset.volume==='effects')play('select')};
 // Reuse the board's cutouts and hinge coordinates at the logo's two lower corners.
 function title(){
  const places=[[128,2,367,610],[42,616,529,634],[643,630,566,620],[602,24,640,546]];
- return '<div class="home"><img class="bloomTitle" src="assets/paper/almanac.png" alt="Perennial Spirits">'+
- '<span class="titleSky" aria-hidden="true"></span><div class="arcadeSticker"><img src="assets/paper/odd-arcade.png" alt="The Odd Arcade"></div>'+
+ return '<div class="home"><img class="bloomTitle" src="assets/paper/almanac.webp" alt="Perennial Spirits">'+
+ '<span class="titleSky" aria-hidden="true"></span><a class="arcadeSticker" href="../../#games" aria-label="Back to The Odd Arcade"><img src="assets/paper/odd-arcade.webp" alt="The Odd Arcade"></a>'+
  btn('listen','♫ &nbsp; '+mixer.title,'listen',false,'Play or adjust the title theme')+
  '<nav aria-label="Main menu">'+btn('new','New Game','primary')+btn('learn','How to play','learn')+
  '<div class="gardenLabel">Choose a garden</div><div class="routes">'+Object.entries(regions).map(([id,name],i)=>btn('run:'+id,swatch(['ornaments',...places[i]],'routeArt','width:'+Math.round(54*places[i][2]/places[i][3])+'px;')+name)).join('')+
@@ -461,6 +461,7 @@ document.oncontextmenu=e=>{
  else if(a==='tile'){const t=g.tiles[k];if(root(t))inspect(root(t).k,t);else {clearMode();render()}}
 };
 document.onkeydown=e=>{
+ if(window.arcadeLoad?.blocking)return;
  if(e.key==='Escape'){
    if(modal.innerHTML)closeModal();
    else if(mode&&!busy){clearMode();render()}
@@ -473,4 +474,10 @@ document.onkeydown=e=>{
  }
 };
 enter();
+if(window.arcadeLoad){
+ const loader=window.arcadeLoad;
+ loader.images(['almanac','ornaments','odd-arcade'],name=>'assets/paper/'+name+'.webp',
+   (n,total)=>loader.show('Opening the storybook',100*n/total))
+   .then(()=>loader.hide(),loader.error);
+}
 

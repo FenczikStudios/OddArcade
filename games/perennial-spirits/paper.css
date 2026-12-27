@@ -55,7 +55,7 @@ nav{left:91px;top:516px}
 #cursor .bee{width:45px}
 .stars{z-index:1}
 .star.unearned{filter:sepia(.4) saturate(.6) brightness(.77) drop-shadow(0 1px 1px #462910);opacity:.82}
-.star.unearned:before{content:"";display:block;width:100%;height:100%;background:#675438;mask:url(assets/paper/tokens.png);mask-size:326.5625% 338.0054%;mask-position:49.7701% 47.5651%;opacity:.56}
+.star.unearned:before{content:"";display:block;width:100%;height:100%;background:#675438;mask:url(assets/paper/tokens.webp);mask-size:326.5625% 338.0054%;mask-position:49.7701% 47.5651%;opacity:.56}
 .heading,.turn,aside{z-index:5}
 aside{background:linear-gradient(120deg,#405f46,#203e30);border-radius:14px 17px 12px 20px;box-shadow:0 3px #d4b47f,0 6px #52371f,6px 15px 14px #271c0d5c,inset 0 0 0 3px #eed39b,inset 0 0 0 7px #344531,inset 0 0 0 8px #d8c79080}
 .tool{gap:7px}
@@ -178,9 +178,9 @@ aside{background:linear-gradient(120deg,#405f46,#203e30);border-radius:14px 17px
 /* The same three folded pieces also fly in the fallback stage and cursor. */
 .beeModel{position:relative;aspect-ratio:1.1;isolation:isolate}
 .beeModel i,.beeModel:before,.beeModel:after{position:absolute;display:block;background:center/contain no-repeat}
-.beeModel i{inset:32% 0 0;background-image:url(assets/paper/layers/bee/body.png)}
-.beeModel:before,.beeModel:after{content:"";width:61%;height:58%;bottom:47%;right:42%;transform-origin:96% 96%;background-image:url(assets/paper/layers/bee/wing-front.png);transform:rotate(-9deg)}
-.beeModel:before{width:51%;height:50%;right:40%;transform:rotate(32deg);background-image:url(assets/paper/layers/bee/wing-back.png);filter:brightness(.86)}
+.beeModel i{inset:32% 0 0;background-image:url(assets/paper/layers/bee/body.webp)}
+.beeModel:before,.beeModel:after{content:"";width:61%;height:58%;bottom:47%;right:42%;transform-origin:96% 96%;background-image:url(assets/paper/layers/bee/wing-front.webp);transform:rotate(-9deg)}
+.beeModel:before{width:51%;height:50%;right:40%;transform:rotate(32deg);background-image:url(assets/paper/layers/bee/wing-back.webp);filter:brightness(.86)}
 @media(prefers-reduced-motion:no-preference){
  .flight .beeModel:after,#cursor .beeModel:after,.tool:hover .beeModel:after{animation:beeStroke .16s ease-in-out infinite alternate}
  .flight .beeModel:before,#cursor .beeModel:before,.tool:hover .beeModel:before{animation:beeStroke .16s -.06s ease-in-out infinite alternate;rotate:30deg}

@@ -1401,6 +1401,7 @@ function renderer(canvas,images){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  const sheets={},aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+ const anisotropy=aniso?Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
  function upload(key,image){
    const tex=sheets[key]??=gl.createTexture(),T=gl.TEXTURE_2D;
    gl.bindTexture(T,tex);
@@ -1410,7 +1411,7 @@ function renderer(canvas,images){
    gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
    gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(T,axis,gl.CLAMP_TO_EDGE);
-   if(aniso)gl.texParameterf(T,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+   if(aniso)gl.texParameterf(T,aniso.TEXTURE_MAX_ANISOTROPY_EXT,anisotropy);
  }
  for(const [key,img] of Object.entries(images))upload(key,img);
  const sceneryPass=gl.getUniformLocation(program,'sceneryPass');
@@ -1503,6 +1504,7 @@ const diorama=(()=>{
    schedulePaint();
  }
  function failed(error){
+   window.arcadeLoad?.hide();
    ready=false;draw=null;console.warn('Paper scene fallback',error);
    document.querySelector('#world').hidden=true;
    stage.classList.remove('gpu');
@@ -1529,14 +1531,21 @@ const diorama=(()=>{
        const script=document.createElement('script');script.src='textures.js';
        script.onload=resolve;script.onerror=reject;document.head.append(script);
      });
-     const images={};
-     await Promise.all([...'bloom forest sunny brook springs tokens pickets cutouts terrain stock tall yardbits courtyard ornaments'.split(' '),...layerTextures,...beeSheets].map(async name=>{
+     const loader=window.arcadeLoad;
+     const names=[...'bloom forest sunny brook springs tokens pickets cutouts terrain stock tall yardbits courtyard ornaments'.split(' '),...layerTextures,...beeSheets];
+     let images={};
+     if(loader&&!offline){
+       loader.show('Preparing the garden');
+       images=await loader.images(names,name=>'assets/paper/'+name+'.webp',
+         (n,total)=>loader.show(n===total?'Planting the scenery':'Preparing the garden',98*n/total),12);
+     }else await Promise.all(names.map(async name=>{
        const image=new Image();
-       image.src=offline?window.paperPNGs[name]:'assets/paper/'+name+'.png';
+       image.src=offline?window.paperPNGs[name]:'assets/paper/'+name+'.webp';
        await image.decode();images[name]=image;
      }));
      const init=()=>{
        draw=renderer(canvas,images);ready=true;
+       if(loader){loader.hide();}
        if(game){displayedGarden=null;render()}
      };
      canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed('context lost')});

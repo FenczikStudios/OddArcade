@@ -351,7 +351,7 @@ function compose(ctx){
 }
 function music(){
  if(!ac)return;
- const on=(mode==='play'||mode==='draft')&&!muted;
+ const on=(mode==='play'||mode==='draft')&&!muted&&!document.hidden;
  if(on&&musicStage!==mission){if(track)track.stop();track=null;club=null;playhead=0;musicStage=mission}
  if(!on&&track){playhead=(playhead+(ac.currentTime-trackStart)*track.playbackRate.value)%club.duration;track.stop();track=null}
  if(on&&!track){
@@ -575,6 +575,7 @@ function readyStage(){
 }
 let confirmNew=false;
 function hangar(){
+ loader.dock(true);
  confirmNew=false;
  mode='hangar';leave=false;held=false;clicks=[];keys.clear();focus=4
 }
@@ -583,6 +584,7 @@ function endRun(){
  hangar()
 }
 function newRun(){
+ if(!stocked){queuedRun=true;showMissionProgress();return}
  run=fresh();wins=0;selection=mission=0;vip=false;summary='';leave=false;chart()
 }
 function price(i){return shop[i][2]*(profile.levels[i]+1)}
@@ -610,7 +612,7 @@ function handleRun(key){
    return true
   }
   if(key==='KeyN'||click&&over(861,604,350,85)){confirmNew=true;return true}
-  if(key==='Escape'){mode='title';return true}
+  if(key==='Escape'){loader.dock(false);mode='title';return true}
   if(left||right)focus=(focus+(left?4:1))%5;
   if(go)purchase(focus);
   else if(key.startsWith('Digit')&&n>=0&&n<4){purchase(n);focus=4}
@@ -834,7 +836,7 @@ function spaceMenu(){
 function begin(){if(mode==='ready')mode='play'}
 addEventListener('keydown',e=>{
  let k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();
- if(!ready||e.repeat)return;soundOn();
+ if(!ready||loader.blocking||e.repeat)return;soundOn();
  if(k==='KeyL'){neon=!neon;return}
  if(k==='KeyM'){muted=!muted;return}
  if(k==='KeyF'){(document.fullscreenElement?document.exitFullscreen():cv.requestFullscreen()).catch(()=>{});return}
@@ -843,10 +845,11 @@ addEventListener('keydown',e=>{
  begin();keys.add(k);if(k==='KeyE')strike();
  if(['Space','KeyW','ArrowUp'].includes(k))jump=.14;
 });
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play')pause();held=false;keys.clear();clicks=[];music()}last=performance.now()});
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>{if(mode==='play')pause();keys.clear();clicks=[]});
 function point(e){let r=cv.getBoundingClientRect(),s=Math.min(r.width/W,r.height/H);mouse.x=(e.clientX-r.left-r.width/2)/s+640;mouse.y=(e.clientY-r.top-r.height/2)/s+360}
-cv.onpointermove=point;cv.onpointerdown=e=>{if(!ready)return;point(e);soundOn();if(e.button===2){strike();return}if(e.button!==0)return;if(navigate('click'))return;begin();held=!outside;firePress()};
+cv.onpointermove=point;cv.onpointerdown=e=>{if(!ready||loader.blocking)return;point(e);soundOn();if(e.button===2){strike();return}if(e.button!==0)return;if(navigate('click'))return;begin();held=!outside;firePress()};
 addEventListener('pointerup',e=>{if(e.button===0)held=false});addEventListener('pointercancel',()=>held=false);
 cv.oncontextmenu=e=>e.preventDefault();
 function burst(x,y,col,n=9,speed=170){
@@ -1438,6 +1441,8 @@ function label(t,x,y,size=16,color='#fff',align='center'){
   const mask=document.createElement('canvas');mask.width=buf.width;mask.height=128;mask.getContext('2d').drawImage(buf,0,0);
   g.globalCompositeOperation='multiply';g.fillStyle=color;g.fillRect(0,0,buf.width,128);g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);
   g.globalCompositeOperation='destination-over';g.shadowColor='#140b26';g.shadowBlur=5;g.shadowOffsetY=7;g.drawImage(buf,0,0);
+  // Numeric score and coin labels otherwise accumulate throughout a run.
+  if(labels.size>=128)labels.delete(labels.keys().next().value);
   labels.set(key,buf)
  }
  const b=labels.get(key),s=size/115,w=b.width*s;
@@ -2703,7 +2708,12 @@ function drawFlight(){
 }
 
 let last=0,acc=0;
+let menuPaint=0;
 function tick(now){
+ if((mode==='title'||mode==='hangar'||mode==='paused')&&now-menuPaint<32){
+   requestAnimationFrame(tick);return;
+ }
+ menuPaint=now;
  let dt=Math.min(.06,(now-last)/1000);last=now;clock+=dt;acc+=dt;
  while(acc>=1/120){if(mode==='play'){update(1/120);levelCheck()}
  else if(mode==='dead'&&clock-knockout.at<knockout.impact+1){
@@ -2712,8 +2722,26 @@ function tick(now){
  acc-=1/120}
  music();if(mode==='ready'){time+=dt;aim()}render();requestAnimationFrame(tick)
 }
-cv.setAttribute('aria-busy','true');
-Promise.all('crouch gallery runKit foundry highrise stageKit forgeAct eclipseAct hotelAct soloKiss sleeves bursts salute mawAct mobAct iceAct flagAct marshAct pirateAct ouchAct bossmotion jungle vip cosmos props fleetparts terrain suitkit eva-arms street11 stride17-idle-sheet orange-parts orange-arms grip12-sheet stride17-step10-sheet stride17-run10-sheet stride17-jump10-sheet fleet11-sheet fallAlt11-sheet fans12-sheet clubbers12-sheet loot11-sheet cover spiral quiet13-sheet pumps15-sheet orange-ray right12-sheet orange-faces door floor wall console5-sheet ko5-sheet font-sheet ouch-sheet march-sheet boss-sheet pink-sheet rainbow-sheet'.split(' ').map(async k=>{
- let i=art[k]=new Image();i.src='assets/'+k+'.png';await i.decode()
-})).then(()=>{start();mode='title';ready=true;cv.removeAttribute('aria-busy');requestAnimationFrame(tick)}).catch(()=>cv.replaceWith('Keep the assets folder beside index.html'));
-
+// Title and workshop use only five atlases. Stream the rest during setup.
+const loader=window.arcadeLoad;
+let stocked=false,queuedRun=false,missionProgress=0;
+function showMissionProgress(){
+ loader.show('Loading missions',missionProgress,!queuedRun);
+}
+async function bootGame(){
+ cv.setAttribute('aria-busy','true');
+ const path=name=>'assets/'+name+'.webp';
+ const menu='cover console5-sheet font-sheet spiral runKit'.split(' ');
+ Object.assign(art,await loader.images(menu,path,(n,total)=>loader.show('Opening the workshop',100*n/total)));
+ start();mode='title';ready=true;
+ cv.removeAttribute('aria-busy');
+ requestAnimationFrame(tick);
+ showMissionProgress();
+ const missions='crouch gallery foundry highrise stageKit forgeAct eclipseAct hotelAct soloKiss sleeves bursts salute mawAct mobAct iceAct flagAct marshAct pirateAct ouchAct bossmotion jungle vip cosmos props fleetparts terrain suitkit eva-arms street11 stride17-idle-sheet orange-parts orange-arms grip12-sheet stride17-step10-sheet stride17-run10-sheet stride17-jump10-sheet fleet11-sheet fallAlt11-sheet fans12-sheet clubbers12-sheet loot11-sheet quiet13-sheet pumps15-sheet orange-ray right12-sheet orange-faces door floor wall ko5-sheet ouch-sheet march-sheet boss-sheet pink-sheet rainbow-sheet'.split(' ');
+ Object.assign(art,await loader.images(missions,path,(n,total)=>{
+   missionProgress=100*n/total;showMissionProgress();
+ }));
+ stocked=true;loader.hide();
+ if(queuedRun){queuedRun=false;newRun()}
+}
+bootGame().catch(error=>{ready=false;loader.error(error)});

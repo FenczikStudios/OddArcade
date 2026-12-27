@@ -15,7 +15,7 @@ addEventListener('scroll',update,{passive:true});
 addEventListener('resize',update);
 reduced.addEventListener('change',update);
 render();
-const game=$('.games-grid a.tile');
+const games=[...document.querySelectorAll('.games-grid a.tile')],game=games[0];
 // Generate the two impacts on activation. No audio downloads on the shelf.
 let mechanism,leaving=false;
 function clunk(){
@@ -67,11 +67,15 @@ $('.ticket').onclick=()=>show('Your fortune',fortunes[index++%fortunes.length]);
 panel.onclick=e=>{if(e.target===panel)panel.close()};
 addEventListener('keydown',e=>{
  if(panel.open || e.altKey || e.ctrlKey || e.metaKey)return;
+ const at=games.indexOf(document.activeElement);
+ if(at!==-1&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();games[(at+(e.key==='ArrowRight'?1:-1)+games.length)%games.length].focus();return;
+ }
  if(e.key==='ArrowDown' && scrollY<50){e.preventDefault();cabinet.scrollIntoView({block:'center'});game.focus({preventScroll:true})}
 });
 
 $('#year').textContent=new Date().getFullYear();
-$('.about').onclick=()=>show('The Odd Arcade','A collection of browser games by Steven Fenczik. Pick a game on the cabinet to play for free. For a little luck, pull the ticket below the coin slot.');
+$('.about').onclick=()=>show('The Odd Arcade','A collection of browser games by Steven Fenczik. Pick a game on the cabinet to play for free. Use a mouse for Perennial Spirits and a keyboard and mouse for Spaceman Jim. Saved teams and upgrades stay in this browser. For a little luck, pull the ticket below the coin slot.');
 // Keep the central ornaments and both sides at native proportions.
 // Extend only the horizontal runs of molding, felt and lacquer.
 const original = $('.wood');
@@ -83,9 +87,10 @@ function fitCase(){
   if(!original.naturalWidth || !cabinet.clientHeight)return;
   const extra=Math.max(0,Math.round((985*cabinet.clientWidth/cabinet.clientHeight-723)/2));
   if(wide.width===723+2*extra)return;
+  const c=wide.getContext('2d');
+  if(!c)return;
   wide.width=723+2*extra;
   wide.height=985;
-  const c=wide.getContext('2d');
   c.translate(-82,0);
   const draw=(x,y,w,h,d=x,t=y,width=w,height=h)=>c.drawImage(original,x,y,w,h,d,t,width,height);
   function extend(x,y,w,h,src=x){
@@ -140,5 +145,6 @@ function fitCase(){
   cabinet.classList.add('ready');
 }
 original.addEventListener('load',fitCase);
-new ResizeObserver(fitCase).observe(cabinet);
+if(window.ResizeObserver)new ResizeObserver(fitCase).observe(cabinet);
+else addEventListener('resize',fitCase);
 fitCase();

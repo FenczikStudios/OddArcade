@@ -38,7 +38,7 @@ const foliage=[
 ];
 function swatch([sheet,x,y,w,h],cls,style='',inside=''){
  const [size,rows]=sheet==='springs'?[1536,1024]:[1254,1254];
- return '<span aria-hidden="true" class="piece '+cls+'" style="background-image:url(assets/paper/'+sheet+'.png);background-size:'+size/w*100+'% '+rows/h*100+'%;background-position:'+x/(size-w)*100+'% '+y/(rows-h)*100+'%;aspect-ratio:'+w+'/'+h+';'+style+'">'+inside+'</span>';
+ return '<span aria-hidden="true" class="piece '+cls+'" style="background-image:url(assets/paper/'+sheet+'.webp);background-size:'+size/w*100+'% '+rows/h*100+'%;background-position:'+x/(size-w)*100+'% '+y/(rows-h)*100+'%;aspect-ratio:'+w+'/'+h+';'+style+'">'+inside+'</span>';
 }
 function img(key,cls=''){
  if(['water_pattern','sun_row','sun_column'].includes(key)){
@@ -185,7 +185,7 @@ function paintGround(){
  if(!paperStock){
    paperStock=new Image();
    paperStock.onload=paintGround;
-   paperStock.src='assets/paper/terrain.png';
+   paperStock.src='assets/paper/terrain.webp';
  }
  const plane=document.querySelector('.plane');
  if(!plane||!paperStock.naturalWidth)return;

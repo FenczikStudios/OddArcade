@@ -1,0 +1,30 @@
+/* No external art or fonts on the critical loading path. */
+#boot{--ink:#ffeab7;--accent:#81f1ed;--dark:#100f26;--base:#231c4d;
+ position:fixed;inset:0;z-index:99999;display:grid;place-items:center;cursor:default;
+ background:radial-gradient(ellipse at 50% 45%,var(--base),var(--dark) 74%);
+ color:var(--ink);font:600 15px/1.4 system-ui,sans-serif;text-align:center;isolation:isolate}
+#boot.gardenLoad{--dark:#122e28;--base:#305c43;--accent:#c8e897}
+#boot[hidden],#boot [hidden]{display:none!important}
+#boot .panelLoad{width:min(82vw,395px);display:grid;justify-items:center;gap:12px}
+#boot svg{width:min(128px,22vh);height:auto;color:var(--accent);animation:floatMark 2.6s ease-in-out infinite}
+@keyframes floatMark{50%{transform:translateY(-5px)}}
+#boot h2{font:italic bold clamp(26px,7vw,43px)/1.1 Georgia,serif;margin:0;color:inherit;text-shadow:0 3px 0 #09051965;letter-spacing:-.04em}
+#boot .meterLoad{width:90%;margin:10px auto 0}
+#boot .loadReadout{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums}
+#boot .trackLoad{height:12px;background:#09051566;border:1px solid #ffedbf70;border-radius:20px;padding:2px;margin-top:8px;box-sizing:border-box}
+#boot .fillLoad{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--ink));transform-origin:left;transform:scaleX(0);transition:transform .16s ease-out}
+#boot .loadLinks{display:flex;align-items:center;gap:20px}
+#boot a,#boot button{font:inherit;color:inherit;cursor:pointer;padding:9px;text-underline-offset:4px}
+#boot button{border:1px solid currentColor;border-radius:8px;background:transparent;box-shadow:none}
+#boot.compactLoad{inset:auto 50% 0 auto;transform:translateX(50%);border-radius:10px;pointer-events:none;background:#100f26eb;padding:6px 14px}
+#boot.compactLoad .panelLoad{width:min(74vw,290px);gap:0}
+#boot.compactLoad .panelLoad>:not(.meterLoad){display:none}
+#boot.compactLoad .meterLoad{width:100%;margin:0}
+#boot.compactLoad .loadReadout{font-size:12px}
+#boot.compactLoad .trackLoad{height:5px;padding:0;margin-top:3px}
+
+ #boot.compactLoad.inDock{inset:0 auto auto 0;transform:none;padding:4px 8px}
+ #boot.compactLoad.inDock .panelLoad{width:min(23vw,40vh)}
+ #boot.compactLoad.inDock .loadReadout{font-size:min(1.45vw,2.4vh)}
+@media(prefers-reduced-motion:reduce){#boot svg{animation:none}#boot .fillLoad{transition:none}}
+@media(max-height:380px){#boot svg{display:none}#boot .panelLoad{gap:6px}}

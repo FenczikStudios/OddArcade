@@ -5,17 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Perennial Spirits</title>
 <link rel="icon" href="assets/stat_growth.png">
-<link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="paper.css">
-<link rel="stylesheet" href="storybook.css">
-</head>
+<link rel="stylesheet" href="garden.css?v=2"><link rel="stylesheet" href="paper.css?v=2">
+<link rel="stylesheet" href="storybook.css?v=2">
+<link rel="stylesheet" href="boot.css"><link rel="preload" as="image" href="assets/paper/almanac.webp" fetchpriority="high"></head>
 <body>
 <canvas id="world" hidden aria-hidden="true"></canvas><div id="stage"><main></main><div id="effects"></div><div id="cursor"></div><div id="notice" role="status"></div><div id="modal"></div></div>
-<script src="data.js"></script>
-<script src="garden.js"></script>
-<script src="mixer.js"></script>
-<script src="paper.js"></script>
-<script src="world.js"></script>
-<script src="lessons.js"></script>
-<script src="play.js"></script>
+<div role="region" id="boot" class="gardenLoad" aria-label="Perennial Spirits loading">
+  <div class="panelLoad">
+    <svg aria-hidden="true" viewBox="0 0 128 128" fill="currentColor"><path d="M64 107Q60 79 62 52" stroke="currentColor" stroke-width="5" fill="none"/><path d="M64 92Q27 97 22 63Q54 63 64 92M64 103Q67 72 106 69Q98 104 64 103"/><g fill="#f2a099"><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(0 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(45 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(90 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(135 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(180 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(225 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(270 64 44)"/><ellipse cx="64" cy="24" rx="9" ry="18" transform="rotate(315 64 44)"/></g><circle cx="64" cy="44" r="12" fill="#fdd479"/></svg>
+    <h2>Perennial Spirits</h2>
+    <div class="meterLoad">
+      <div class="loadReadout"><span role="status">Opening the storybook</span><span class="percent" aria-hidden="true">0%</span></div>
+      <div class="trackLoad" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fillLoad"></div></div>
+    </div>
+    <div class="loadLinks"><button hidden>Try again</button><a href="../../#games">Back to the arcade</a></div>
+  </div>
+</div>
+<script src="boot.js" onerror="this.previousElementSibling.querySelector('button').hidden=false;this.previousElementSibling.querySelector('button').onclick=()=>location.reload()"></script>
+<script src="data.js?v=2"></script>
+<script src="garden.js?v=2"></script>
+<script src="mixer.js?v=2"></script>
+<script src="paper.js?v=2"></script>
+<script src="world.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="play.js?v=2"></script>
 </body></html>
-

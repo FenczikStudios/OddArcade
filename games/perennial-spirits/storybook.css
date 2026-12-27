@@ -1,5 +1,5 @@
 :root{--letter:"Goudy Old Style","Book Antiqua","Palatino Linotype",Georgia,serif;
- --reading:"Book Antiqua","Palatino Linotype",Georgia,serif;--paper:url("assets/paper/meadow.png");--brass:#d6a84f}
+ --reading:"Book Antiqua","Palatino Linotype",Georgia,serif;--paper:url("assets/paper/meadow.webp");--brass:#d6a84f}
 /* Book cloth, brass pins and cut parchment share one light direction. */
 h1,h2,.heading,.turn,.home nav button,.primary,.book header{font-family:var(--letter);font-weight:bold}
 .heading,.turn,.result,.slots>div,section,.inspect div,.hint,
@@ -117,7 +117,7 @@ button:active:enabled:not(.card,.tile,.tool,.rotate){translate:0 3px;filter:brig
 .face>i{font:italic 5.1cqw/1.42 Georgia;color:#633e25}
 /* Two-by-two panorama sheet, inset a little to avoid neighbouring prints. */
 .face .portrait{
- background:#eee0bd url(assets/paper/vistas.png) 1% 1% / 204% 204% no-repeat;
+ background:#eee0bd url(assets/paper/vistas.webp) 1% 1% / 204% 204% no-repeat;
  border:1cqw solid #fff0c4;box-shadow:0 0 0 .62cqw #6d502d,inset 0 1cqw 3cqw #49301644;
  border-radius:49% 49% 2% 2%/52% 52% 2% 2%}
 .face.cactus .portrait{background-position:99% 1%}
@@ -134,7 +134,7 @@ button:active:enabled:not(.card,.tile,.tool,.rotate){translate:0 3px;filter:brig
 
 /* Paper finishes only. Preserve menu, collection and card geometry. */
 :root{
- --folio:url(assets/paper/folio.png);
+ --folio:url(assets/paper/folio.webp);
  --stock:var(--folio) 85% 50% / 300% 175%;
  --pine:#214931;
  --crease:linear-gradient(67deg,#51251044 4%,#ffeba866 4.4%,transparent 8%,transparent 92%,#421d1940 92.4%,#ffe7b544 96%);
@@ -153,7 +153,7 @@ button:active:enabled:not(.card,.tile,.tool,.rotate){translate:0 3px;filter:brig
 .garden aside:not(.coach) h2,.action button.primary,.book .bookActions button.primary,#modal section button.primary,.result button.primary{
  background:var(--crease),#a84331 var(--stock);background-blend-mode:normal,multiply;
  border-color:#66341e;color:#fff2cf;box-shadow:inset 0 0 0 3px #ffdb9259,1px 4px 5px #3c211455;text-shadow:0 1px #492012}
-.book{background:url(assets/paper/album.png) center/100% 100%}
+.book{background:url(assets/paper/album.webp) center/100% 100%}
 .book header h1,.book .pages{color:#203d26}
 .team>i{background:var(--folio) left center/200% 100% border-box;border-color:transparent;box-shadow:1px 2px 3px #44220b77}
 
@@ -198,7 +198,7 @@ button.gear img,.zoom svg{filter:sepia(.25) drop-shadow(0 2px 1px #140f0880)}
 .garden .tools .rotate:disabled{filter:saturate(.35) brightness(.86)}
 /* Cloth bindings and letterpress labels. All three prints share an atlas. */
 :root{
- --binding:url(assets/paper/bindings.png);
+ --binding:url(assets/paper/bindings.webp);
  --vellum:var(--binding) 50% 50%/100% 300% no-repeat;
  --gilt:var(--binding) 50% 0%/100% 300% no-repeat;
  --madder:var(--binding) 50% 100%/100% 300% no-repeat;
@@ -277,7 +277,7 @@ button:focus-visible{outline:3px solid #ffda68;outline-offset:3px}
    strip of sky from the same height to clear the space above the roof. */
 .titleSky:before,.titleSky:after{
  content:"";position:absolute;top:0;width:258px;height:108px;
- pointer-events:none;background:url("assets/paper/almanac.png") no-repeat;
+ pointer-events:none;background:url("assets/paper/almanac.webp") no-repeat;
  background-size:1600px auto;
  mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent),
             linear-gradient(#000 84%,transparent 100%);
@@ -290,3 +290,6 @@ button:focus-visible{outline:3px solid #ffda68;outline-offset:3px}
  pointer-events:none;opacity:.92;
 }
 .arcadeSticker img{display:block;width:100%;height:auto}
+
+.home a.arcadeSticker{pointer-events:auto;cursor:pointer}
+.home a.arcadeSticker:focus-visible{outline:4px solid #244935;outline-offset:6px}
