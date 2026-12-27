@@ -46,7 +46,7 @@ function title(){
  return '<div class="home"><img class="bloomTitle" src="assets/paper/almanac.webp" alt="Perennial Spirits">'+
  '<span class="titleSky" aria-hidden="true"></span><a class="arcadeSticker" href="../../#games" aria-label="Back to The Odd Arcade"><img src="assets/paper/odd-arcade.webp" alt="The Odd Arcade"></a>'+
  btn('listen','♫ &nbsp; '+mixer.title,'listen',false,'Play or adjust the title theme')+
- '<nav aria-label="Main menu">'+btn('new','New Game','primary')+btn('learn','How to play','learn')+
+ '<span class="betaTape">Beta · Work in progress</span><nav aria-label="Main menu">'+btn('new','New Game','primary')+btn('learn','How to play','learn')+
  '<div class="gardenLabel">Choose a garden</div><div class="routes">'+Object.entries(regions).map(([id,name],i)=>btn('run:'+id,swatch(['ornaments',...places[i]],'routeArt','width:'+Math.round(54*places[i][2]/places[i][3])+'px;')+name)).join('')+
  '</div></nav><div class="signature">FENCZIK STUDIOS</div></div>';
 }

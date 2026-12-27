@@ -1,0 +1,30 @@
+{
+  "name": "Perennial Spirits · Fenczik Studios",
+  "short_name": "Perennial Spirits",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#122e28",
+  "theme_color": "#122e28",
+  "icons": [
+    {
+      "src": "../../icons/arcade-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../icons/arcade-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

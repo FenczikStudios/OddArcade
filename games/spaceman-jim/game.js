@@ -821,9 +821,22 @@ function button6(x,y,w,h,text,size){
  plaque(-w/2,-h/2,w,h);
  label(text,0,-1,size,hot?'#fff':'#ffe5a0');c.restore()
 }
+// Keep the tape in stage coordinates, including canvas fullscreen.
+function betaTape(){
+ c.save();c.translate(249,354);c.rotate(-.048);
+ c.fillStyle='#f6da9b';c.shadowColor='#0009';c.shadowOffsetY=3;c.shadowBlur=4;
+ c.beginPath();c.moveTo(-157,-17);c.lineTo(158,-18);
+ for(let i=1;i<=6;i++)c.lineTo(i%2?153:158,-18+i*6);
+ c.lineTo(-158,17);
+ for(let i=1;i<=6;i++)c.lineTo(i%2?-154:-158,17-i*5.7);
+ c.closePath();c.fill();c.shadowColor='transparent';
+ c.fillStyle='#fff8db55';for(let i=-15;i<17;i+=4)c.fillRect(-152,i,304,1);
+ c.textAlign='center';c.textBaseline='middle';c.font='bold 19px Georgia, serif';c.fillStyle='#651e19';
+ c.fillText('BETA  ·  WORK IN PROGRESS',0,1,282);c.restore()
+}
 function spaceMenu(){
  if(mode==='title'){
-  img('cover',0,0,W,H);
+  img('cover',0,0,W,H);betaTape();
   let hot=over(249,433,310,85);cv.style.cursor=hot?'pointer':'default';
   button6(249,433,297,70,'START',33);
   label('Fenczik Studios',249,512,16,'#adfaff');
