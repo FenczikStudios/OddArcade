@@ -1,0 +1,10 @@
+# The Odd Arcade
+
+[Play The Odd Arcade](https://fenczikstudios.github.io/OddArcade/) by Fenczik Studios.
+
+This repository contains the static website and two browser releases. GitHub Pages serves the root of main. Keep paths relative and case-sensitive.
+
+* [Perennial Spirits](games/perennial-spirits/) loads individual textures over HTTP.
+* [Spaceman Jim](games/spaceman-jim/) uses a keyboard and mouse. Press Enter to begin.
+
+For a local preview, run a static HTTP server from the parent directory and open /OddArcade/. The offline texture bundle is omitted. Browser saves and settings stay on the origin where you played. Existing local saves do not transfer to GitHub Pages. The games retain their original storage keys and controls.

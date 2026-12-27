@@ -1,0 +1,127 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,h1{margin:0}
+body{background:#fcd8ad url(../assets/paper.png);color:#28190e}
+main{overflow:clip}body{background-image:radial-gradient(ellipse at 50% 27%,#fff5ce55,transparent 52%),linear-gradient(90deg,#ed921a20,transparent 23% 77%,#ed921a20),url(../assets/paper.png)}
+img,a{display:block}
+img{width:100%;pointer-events:none}
+header{position:relative;height:70svh;isolation:isolate}
+h1{position:relative;top:5svh;margin:auto;width:min(82vw,80svh,1060px)}
+.lantern{width:9.5%;margin:auto;filter:drop-shadow(0 0 2.3svh #ffc02b)}
+.studio{width:66%;margin:3.8% auto 1%}
+.city{position:absolute;inset:auto 0 1%;display:flex;justify-content:space-between;align-items:flex-end}
+.city img{width:min(41%,55svh);opacity:.82}
+.saucer{position:absolute;right:10%;bottom:35%;width:min(7vw,9svh);opacity:.75}
+section{position:relative;display:grid;place-items:center;height:100svh;pointer-events:none}
+.machine{position:relative;
+ /* Keep the two-column cabinet at most 1.12 times as wide as it is tall. */
+ --case-height:min(92svh,128vw);
+ height:var(--case-height);width:min(94vw,calc(1.12 * var(--case-height)));
+ container-type:size;isolation:isolate}
+.ground{position:absolute;width:113%;left:50%;top:96%;transform:translate(-50%,-50%);z-index:-2}
+.machine:before{content:"";position:absolute;inset:91% 7% -2%;background:radial-gradient(ellipse,#291710db 0%,#321918aa 41%,transparent 71%);z-index:-1}
+.wood{filter:drop-shadow(0 .35svh .22svh #30190466)}
+.tile,.hit{pointer-events:auto;cursor:pointer}
+/* The plate stays bolted down. The enamel cap travels inside the opening. */
+.tile{
+ position:relative;aspect-ratio:3/2;align-self:center;isolation:isolate;
+ /* Sample the same unlettered lacquer as the coin panel in fitCase(). */
+ --lacquer:url(../assets/cabinet.png) 64.5% 82.2% / 1584% 2736% no-repeat;
+ container-type:inline-size;
+ border-radius:5%/7.5%;background:#ffe4cd url(../assets/bezel.jpg) center/cover;background-blend-mode:multiply;
+ box-shadow:0 1px #89562a,0 3px #352010,0 5px 7px #0b120bcc,0 0 0 1px #1a1109;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+}
+.tile:before,.tile:after,.tile img{position:absolute;left:9.5%;width:81%;border-radius:7%/11%;pointer-events:none}
+.tile:before{content:"";top:13.5%;height:73%;background:linear-gradient(90deg,#1a0905ca,#ffbe673b 8%,#30090355 50%,#ffbd5e40 92%,#1b0803dc),var(--lacquer);
+ box-shadow:0 2px 3px #170c06,inset 0 -2px 1px #341c0d}
+.tile:after,.tile img{top:9%;height:71%;transition:transform 145ms cubic-bezier(.18,1.45,.38,1),filter .12s}
+.tile:after{content:"";background:linear-gradient(155deg,#fff9d946,transparent 44%,#491b0010);
+ box-shadow:inset 0 1px 1px #fff5d9,inset 0 -2px 2px #7d440a85,inset 0 0 0 1px #79421a75}
+.tile img{box-shadow:0 1px #d89842,0 2px 1px #381008}
+/* Blanked-off switches with a paper notice trapped behind the glass. */
+.pending{pointer-events:none;cursor:default}
+.pending:before{display:none}
+.pending .window,.pending:after{
+ position:absolute;left:9%;top:12%;width:82%;height:74%;border-radius:7%/11%;
+}
+.window{
+ display:grid;grid-template:100% / 100%;place-items:center;overflow:hidden;
+ background:radial-gradient(ellipse,#48190422,#24090388),var(--lacquer);
+ outline:1px solid #cd8a3990;outline-offset:-4cqw;
+}
+.pending:after{
+ background:linear-gradient(148deg,#fff0c82b,transparent 44%,#190b061f);
+ box-shadow:inset 0 2cqw 4cqw #160801e6,inset 0 0 1.5cqw #1f0d04,0 1px #e2a652;
+}
+.slip{
+ position:relative;display:grid;place-items:center;width:108%;height:49%;
+ transform:rotate(-4deg);white-space:nowrap;
+ font:italic bold 10cqw/1 Georgia,serif;color:#5d2717;
+ text-shadow:0 1px #ffeac591;box-shadow:0 1.5cqw 2cqw #200800af;
+}
+.slip:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(98deg,#8c450653,transparent 24% 69%,#a9621761),url(../assets/paper.png) center/cover;
+ box-shadow:inset 0 0 2cqw #9c551d99;
+ clip-path:polygon(0 3%,16% 1%,17% 7%,18% 2%,48% 3%,75% 0,100% 4%,100% 98%,82% 97%,81% 90%,80% 98%,53% 96%,29% 100%,0 96%);
+}
+.slip:after{
+ content:"";position:absolute;inset:14% 0;border-block:1px solid #98421c55;
+}
+.pending:nth-child(3) .slip{transform:translateY(7%) rotate(3deg)}
+.pending:nth-child(4) .slip{transform:translateY(-6%) rotate(-1.5deg)}
+.tile:hover img,.tile:focus-visible img{filter:brightness(1.06)}
+.tile:is(:active,.pressed) img,.tile:is(:active,.pressed):after{
+ transform:translateY(8.4%) scale(.978);transition:transform 65ms ease-in,filter 60ms;filter:brightness(.86)}
+.tile:is(:active,.pressed):after{box-shadow:inset 0 3px 6px #2f170bc7,inset 0 0 0 1px #572b12}
+
+.hit{position:absolute;background:none;border:0;left:43%;width:14%;height:8%;border-radius:50%}
+.eye{top:7.5%}
+.ticket{top:76%}
+:focus-visible{outline:3px solid #ffbd38;outline-offset:5px}
+dialog{max-width:min(85vw,390px);background:#ffe6bd;color:#361b0c;border:4px double #7b4218;text-align:center;padding:2rem;font:18px/1.4 Georgia,serif}
+dialog::backdrop{background:#23140899}
+h2{color:#990a0d;margin:0}
+dialog button{background:#17483c;color:#ffecca;padding:.5em 2em;border:none;cursor:pointer;font:inherit}
+@media(max-aspect-ratio: 9/10){
+header{height:min(69svh,121vw)}
+h1{width:83vw;top:min(9svh,15vw)}
+.city{bottom:5%}
+.saucer{bottom:29%;width:9vw}
+section{height:auto;padding-bottom:max(6svh,46svh - 64vw)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img,.tile:after,.tile:is(:active,.pressed) img,.tile:is(:active,.pressed):after{transform:none;transition:none}}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio: 3/2){.city img{width:34%}.saucer{right:5%;bottom:25%}h1{width:min(69vw,77svh)}}
+
+nav,footer{display:flex;align-items:center;justify-content:space-between;width:92%;max-width:1600px;margin:auto;color:#623824;font:bold clamp(11px,1vw,14px) Georgia,serif}
+nav{position:absolute;top:2svh;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none}
+nav a,nav button,footer a{pointer-events:auto;background:none;border:0;text-decoration:none;color:inherit;font:inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:15px 0}
+nav a:before,nav button:after{color:#990a0d;content:'✦';margin-right:.65em}
+nav button:after{margin:0 0 0 .65em}
+nav :is(a,button):hover,footer a:hover{color:#990a0d;text-decoration:underline;text-underline-offset:5px}
+footer{height:max(48px,8svh);gap:2vw;font-size:clamp(10px,.87vw,13px)}
+.credit{font:normal clamp(13px,1.1vw,16px) Georgia,serif;text-transform:none;letter-spacing:.02em}
+.rule{display:flex;align-items:center;gap:1.2em;flex:1;color:#990a0d}
+.rule:before,.rule:after{content:'';height:1px;flex:1;background:#80491d66}
+@media(max-width:540px){nav{top:0}footer a{letter-spacing:.06em}.rule{gap:.4em}}
+@media(max-width:355px){.rule{display:none}}
+
+
+.wide{display:none}
+.ready .wood{display:none}
+.ready .wide{display:block;width:100%;height:100%;filter:drop-shadow(0 .35svh .22svh #30190466)}
+
+.games-grid{
+  position:absolute;
+  inset:20% 9cqh 39.4%;
+  display:grid;
+  grid-template-columns:repeat(2,min(46%,27.5cqh));
+  grid-template-rows:repeat(2,auto);
+  place-content:center;
+  gap:2.2cqh 3cqh;
+}
+.tile{width:100%;min-width:0}
+.hit{width:13cqh;left:50%;translate:-50% 0}
+.ground{width:124%;height:29%;top:96%}
+.machine:before{inset:91% -2% -2%}

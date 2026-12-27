@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffdfb3">
+<meta name="description" content="Play Perennial Spirits and Spaceman Jim at The Odd Arcade, a collection of browser games by Fenczik Studios."><title>The Odd Arcade - Fenczik Studios</title>
+<link rel="icon" href="assets/lantern.png">
+<link rel="stylesheet" href="css/arcade.css">
+<script defer src="js/arcade.js"></script>
+</head>
+<body>
+<main>
+<header id="top">
+  <nav aria-label="Main"><a href="#games">Games</a><button class="about" aria-haspopup="dialog">About</button></nav>
+  <div class="city" aria-hidden="true"><img src="assets/west.png" alt=""><img src="assets/east.png" alt=""></div>
+  <img class="saucer" src="assets/ufo.png" alt="">
+  <h1><a href="#games" aria-label="Fenczik Studios presents The Odd Arcade — browse games">
+    <img class="lantern" src="assets/lantern.png" alt="">
+    <img class="studio" src="assets/studio.svg" alt="Fenczik Studios presents">
+    <img class="logo" src="assets/odd-arcade.png" alt="The Odd Arcade">
+  </a></h1>
+</header>
+<section id="games" aria-label="Arcade games">
+ <div class="machine">
+  <img class="ground" src="assets/ground.png" alt=""><img class="wood" src="assets/cabinet.png" alt="">
+  <div class="games-grid">
+    <a class="tile" href="games/perennial-spirits/" aria-label="Play Perennial Spirits"><img src="assets/coverplate.jpg" width="660" height="440" draggable="false" alt="Perennial Spirits"></a>
+    <a class="tile" href="games/spaceman-jim/" aria-label="Play Spaceman Jim"><img src="assets/spaceman-jim.jpg" width="660" height="440" draggable="false" alt="Spaceman Jim"></a>
+    <span class="tile pending"><span class="window"><span class="slip">Coming Soon</span></span></span>
+    <span class="tile pending"><span class="window"><span class="slip">Coming Soon</span></span></span>
+  </div>
+  <button class="hit ticket" aria-label="Draw a fortune" title="Draw a fortune"></button>
+  <button class="hit eye" aria-label="Back to the top" title="Back to the top"></button>
+ </div>
+</section>
+</main>
+<footer>
+ <a class="credit" href="https://fenczikstudios.com/">© <span id="year">2026</span> Fenczik Studios ↗</a>
+ <span class="rule" aria-hidden="true">✦</span>
+ <a href="#top">Back to top ↑</a>
+</footer>
+<dialog aria-labelledby="title">
+ <h2 id="title"></h2><p></p>
+ <form method="dialog"><button>Close</button></form>
+</dialog>
+</body></html>

@@ -1,0 +1,292 @@
+:root{--letter:"Goudy Old Style","Book Antiqua","Palatino Linotype",Georgia,serif;
+ --reading:"Book Antiqua","Palatino Linotype",Georgia,serif;--paper:url("assets/paper/meadow.png");--brass:#d6a84f}
+/* Book cloth, brass pins and cut parchment share one light direction. */
+h1,h2,.heading,.turn,.home nav button,.primary,.book header{font-family:var(--letter);font-weight:bold}
+.heading,.turn,.result,.slots>div,section,.inspect div,.hint,
+button:where(:not(.primary,.active,.gear,.zoom,.listen,.tool,.card,.tile,.rotate,.close)){
+ background:linear-gradient(110deg,#fff4d7df,#ffe8b8d9),var(--paper) center 48%/185% auto;
+ color:#46321e;border-color:#603d24;
+ box-shadow:inset 0 0 0 2px #fffae3,inset 0 0 0 4px #bc9350,inset 0 0 0 6px #fffbdf,0 3px #a9753f,0 5px #4b2e1b,3px 9px 10px #32180842}
+button.primary,button.gear,button.zoom,.home .listen,aside{
+ background:linear-gradient(124deg,#42694df7,#153b32f9),var(--paper) 50% 40%/157% auto;
+ border-color:#382c19;color:#fff4ce;
+ box-shadow:inset 0 0 0 2px #ffefb2,inset 0 0 0 5px #224233,inset 0 0 0 6px #ceae68,0 3px #ba864b,0 6px #482d18,4px 11px 14px #28160955}
+button.primary{text-shadow:0 2px #193629}
+.home nav button,.bookActions button{border-radius:22px 15px 21px 14px}
+.home .routes button:after,.home nav .primary:before,.home nav .primary:after{content:"";position:absolute;right:18px;top:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#e1b960;box-shadow:1px 1px #7d5323,-1px -1px #fff6cd}
+.home nav .primary:before{left:18px}
+.tool.active,.tool:hover:enabled{background:linear-gradient(90deg,#fff3bd33,#ffde7214);box-shadow:inset 3px 0 #f3cc69}
+aside .tool b{color:#ffe192;text-shadow:0 2px #0f301f}
+button:active:enabled:not(.card,.tile,.tool,.rotate){translate:0 3px;filter:brightness(.98)}
+/* One portrait opening across the collection, hand and inspection view. */
+.face{background:linear-gradient(118deg,#fffae4ba,#ffe6b99c),var(--paper) 48% 51%/300% auto;
+ box-shadow:inset 0 0 0 .8cqw #fff3c3,inset 0 0 0 2.35cqw var(--ink),inset 0 0 0 2.9cqw #dfb566,inset 0 0 0 3.6cqw #fff7ce,0 1.1cqw #8c633b,0 2cqw #e3be83}
+.face .species{font:700 8.3cqw/1.16 var(--letter);letter-spacing:-.33cqw;color:#3f301d;text-shadow:0 .45cqw #fffcee}
+.face>i{color:#594c31}
+.face .portrait{background:var(--paper) center/100% 100%;box-shadow:0 0 0 .56cqw #fff8dd,0 0 0 1.1cqw #ba9149,inset 0 2cqw 3cqw #462d174d}
+.face .portrait:before,.face .portrait:after{content:"";position:absolute;top:1%;left:1%;width:5cqw;height:8cqw;border-radius:0 100% 0 100%;background:linear-gradient(58deg,var(--ink) 46%,#f8d88b 48% 54%,var(--ink) 56%);box-shadow:3cqw -2cqw 0 -1.4cqw #b68a44,-1.4cqw 4.4cqw 0 -1.4cqw #b68a44}
+.face .portrait:after{left:auto;right:1%;transform:scaleX(-1)}
+.face .ribbon{background:linear-gradient(#ffffff12,transparent 52%,#31240b22),var(--ink);box-shadow:0 -.6cqw #f4d18a,0 .6cqw #f4d18a,0 1.25cqw #6a4329;letter-spacing:.48cqw;text-shadow:0 .38cqw #41281280}
+.ribbon em{text-shadow:none}
+.rules strong{border-top:.35cqw solid #b283466b;padding-top:.6cqw}
+/* Foil-stamped labels, cut from the same paper as the hand. */
+.garden .heading,.garden .turn,.garden .hint,.result,#modal section{
+ background:linear-gradient(115deg,#fff6d9f5,#f4ddb3f5),var(--paper) 47% 54%/225% auto;
+ color:#382e1f;border:3px solid #5a3926;
+ box-shadow:inset 0 0 0 2px #fffae2,inset 0 0 0 4px #bb8e50,0 3px #dbb376,0 5px #865335,0 8px #503020,5px 13px 15px #32201652}
+.garden .heading{border-radius:20px 12px 20px 12px}
+.garden .heading h1{font-family:var(--letter);letter-spacing:-.6px;color:#294a36}
+.garden .heading small{font-size:15px;letter-spacing:2.2px;color:#815132}
+.garden .heading:before,.garden .heading:after{
+ content:"";position:absolute;left:15px;top:14px;width:9px;height:9px;border-radius:50%;
+ background:radial-gradient(circle at 33% 25%,#fff9ab 4%,#d4a349 45%,#8c5126 80%);box-shadow:0 1px 1px #50290c}
+.garden .heading:after{left:auto;right:15px}
+.garden .turn{font-variant-numeric:tabular-nums;border-radius:13px 19px 13px 19px;padding:14px 31px 21px}
+.garden .turn:after,.goals .goal:after{
+ content:"";height:5px;bottom:-10px;position:absolute;left:0;right:0;border-radius:4px;
+ box-shadow:0 1px #fff3bf42,inset 0 1px 2px #2d160749;
+ background:linear-gradient(90deg,#edc15e var(--fill),#112b23a8 var(--fill))}
+.garden .turn:after{left:28px;right:28px;bottom:12px;background:linear-gradient(90deg,#397355 var(--fill),#cab68f var(--fill))}
+.garden aside{
+ background:linear-gradient(125deg,#305e4ef7,#17382ef7),var(--paper) 53% 60%/auto 155%;
+ border-color:#452d1b;box-shadow:0 3px #e1bb80,0 6px #8e623b,0 8px #54361e,6px 14px 18px #271c0d55,
+ inset 0 0 0 3px #f4d398,inset 0 0 0 6px #172e24,inset 0 0 0 7px #f2cc7966;
+ border-radius:19px 12px 21px 13px}
+.garden aside:not(.coach) h2{
+ position:relative;margin:-11px -9px 16px;padding:7px 0 9px;font:700 23px/1.14 var(--letter);
+ letter-spacing:.5px;text-transform:none;color:#fff6d4;
+ background:linear-gradient(#b55b42,#883c2e);
+ border-top:2px solid #f3d490;border-bottom:2px solid #e9b56c;
+ box-shadow:0 3px #4c251a,1px 6px 5px #17150657;text-shadow:0 2px #61281b}
+.garden aside:not(.coach) h2:before,.garden aside:not(.coach) h2:after{
+ content:"";position:absolute;top:calc(50% - 4px);left:13px;width:8px;height:8px;
+ background:#edbd69;box-shadow:1px 1px #662d20,-1px -1px #fff7ce;transform:rotate(45deg)}
+.garden aside:not(.coach) h2:after{left:auto;right:13px}
+.goals .goal{position:relative;margin:20px 4px 26px;font:600 19px/1.2 var(--reading)}
+.goal b,.tools .tool b{font-variant-numeric:tabular-nums}
+.goals .goal.met:after{background:#aada83}
+.goals .threshold{font-size:17px;line-height:1.9;font-variant-numeric:tabular-nums}
+.garden aside hr{height:3px;border:none;background:linear-gradient(90deg,transparent,#f5d494ad,transparent)}
+.garden .tools small{color:#f1d8a3;font:700 14px/1.4 var(--reading);letter-spacing:1.1px}
+.tools .tool{font-family:var(--letter);height:75px;border-radius:9px}
+.tools .tool.active{background:linear-gradient(105deg,#ffe59640,#edbd3b12);box-shadow:inset 3px 0 #f8da84,inset 0 0 0 1px #e6cf8377}
+.tool .piece,.tool img{transition:transform .21s cubic-bezier(.24,1.4,.42,1)}
+.tool:enabled:is(:hover,.active) .piece{transform:rotate(-7deg) scale(1.08)}
+.tools .rotate{background:#0e271d69;box-shadow:inset 0 0 0 1px #e2c57f61;border-radius:11px}
+.garden .gear,.garden .zoom{box-shadow:inset 0 0 0 2px #f1d598,inset 0 0 0 5px #183d2f,0 3px #b48045,0 6px #492e19,4px 11px 12px #32190652}
+.action button.primary{font-family:var(--letter);letter-spacing:.3px;border-radius:18px 11px 18px 11px}
+.book header h1,.book .library h2,.result h1,#modal h2{font-family:var(--letter);text-shadow:0 1px #fff6d5}
+.book .presets button.active:not(.card),.book header button.active:not(.card){background:linear-gradient(#447254,#25503d);color:#fff6cf}
+.face .portrait{background:linear-gradient(to bottom,#fff2b916 50%,#473a1330),var(--paper) center/100% 100%}
+.face .portrait .piece{filter:drop-shadow(.5cqw 1.1cqw .35cqw #39230c77)}
+.card.chosen .face{box-shadow:inset 0 0 0 1cqw #fff4c1,inset 0 0 0 3cqw var(--ink),0 0 0 1.25cqw #f9d362,0 0 0 2.4cqw #6c4823,0 3cqw 5cqw #27180973}
+@media(prefers-reduced-motion:reduce){
+ .tool .piece,.tool img,.garden button,.book button{transition:none}
+ .tool:enabled:is(:hover,.active) .piece{transform:none}
+}
+
+.home .routes button{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.home .routes .routeArt{flex:none;margin:0;filter:drop-shadow(1px 3px 1px #55341b55);transition:transform .25s ease}
+@media(prefers-reduced-motion:no-preference){
+ .home .routes button:hover .routeArt{transform:rotate(-6deg) scale(1.09)}
+}
+
+/* The sky on the right is reserved for a column of paper tickets. */
+.home{background:#ffedab}
+.bloomTitle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home nav{left:1072px;top:143px;width:403px;display:grid;gap:16px}
+.home nav button{margin:0;position:relative;border-radius:12px;letter-spacing:.2px}
+.home nav .primary{width:100%;font-size:44px;padding:16px;background:linear-gradient(145deg,#296049f7,#093628f9),var(--paper) center/cover}
+.home nav .primary:before,.home nav .primary:after{background:#ffdf90;width:14px;height:14px;top:calc(50% - 7px);right:32px}
+.home nav .primary:before{left:32px}
+.home nav .learn{margin:0;font-size:28px;padding:11px}
+.home .gardenLabel{display:flex;align-items:center;gap:15px;color:#44351b;text-transform:uppercase;font:bold 16px Georgia;letter-spacing:3.3px;margin:16px 0 0;text-shadow:0 1px #fff8cd}
+.gardenLabel:before,.gardenLabel:after{content:"";flex:1;border-block:1px solid #986633;height:3px}
+.home .routes{margin:0;grid-template-columns:1fr;gap:0;padding:6px 20px;border:2px solid #54351d;border-radius:12px;background:linear-gradient(#fff6daf5,#f9e3bced),var(--paper) center/cover;box-shadow:inset 0 0 0 3px #fff6da,inset 0 0 0 5px #c39a5b,0 4px #735233,0 8px 10px #43210840}
+.home .routes button{height:75px;font-size:26px;gap:20px;padding:0 14px;background:none;box-shadow:none;border:none;color:#243e2c;border-radius:0}
+.home .routes button:after{right:14px}
+.home .routes button+button{border-top:1px dashed #b58b53}
+.home .routes button:hover{background:#c59b4833;translate:none}
+.home .routes .routeArt{max-height:57px}
+.home .signature{bottom:28px;right:48px;letter-spacing:5px;text-shadow:0 2px 3px #192f16,0 0 8px #162f10}
+.home .listen{bottom:26px;left:32px}
+@media(prefers-reduced-motion:reduce){.home nav{animation:none}}
+.face{--stamp:#203d26;border:1cqw solid transparent;border-radius:5cqw;
+ background:var(--folio) right center/200% 100% border-box;box-shadow:0 1cqw #8c5a37,1cqw 2cqw 3cqw #41200938}
+.face .species{color:var(--stamp);font:700 8.25cqw/1.14 Georgia;letter-spacing:-.38cqw;padding-top:1.85cqw}
+.face>i{font:italic 5.1cqw/1.42 Georgia;color:#633e25}
+/* Two-by-two panorama sheet, inset a little to avoid neighbouring prints. */
+.face .portrait{
+ background:#eee0bd url(assets/paper/vistas.png) 1% 1% / 204% 204% no-repeat;
+ border:1cqw solid #fff0c4;box-shadow:0 0 0 .62cqw #6d502d,inset 0 1cqw 3cqw #49301644;
+ border-radius:49% 49% 2% 2%/52% 52% 2% 2%}
+.face.cactus .portrait{background-position:99% 1%}
+.face.aquatic .portrait{background-position:1% 99%}
+.face:is(.tree,.fungus) .portrait{background-position:99% 99%}
+.face .portrait:before,.face .portrait:after{display:none}
+.face .portrait .piece{filter:drop-shadow(0 .55cqw .14cqw #fff6b499) drop-shadow(.4cqw 1cqw .5cqw #130f09a6)}
+.face .inset{background:#fff1ca;border-color:#cf973f;box-shadow:0 0 0 .55cqw #362d20}
+.face .ribbon{border-radius:.55cqw;background:var(--crease),color-mix(in srgb,var(--ink) 75%,#190e0c) var(--stock);background-blend-mode:normal,multiply;border-block:.45cqw dashed #ffdfa88c;font:700 5.4cqw Georgia;letter-spacing:.45cqw;box-shadow:0 -.7cqw #ebc272,0 .7cqw #ebc272,0 1.25cqw #754724}
+.face .rules{color:#392813;inset:71% 5.5% 3.8%;gap:.35cqw}
+.face .rules b{color:#173f38}
+.face .rules strong{color:#832f24;border-top:.4cqw dashed #9c693c;padding-top:.7cqw}
+.card.chosen{filter:drop-shadow(0 0 3px #ffe769) drop-shadow(0 0 5px #fff8a4)}
+
+/* Paper finishes only. Preserve menu, collection and card geometry. */
+:root{
+ --folio:url(assets/paper/folio.png);
+ --stock:var(--folio) 85% 50% / 300% 175%;
+ --pine:#214931;
+ --crease:linear-gradient(67deg,#51251044 4%,#ffeba866 4.4%,transparent 8%,transparent 92%,#421d1940 92.4%,#ffe7b544 96%);
+}
+
+.home .routes,.garden .heading,.garden .turn,.garden .hint,.result,#modal section,.slots>div{
+ background:var(--stock);border-color:#986336;color:#3c301e;
+ box-shadow:inset 0 0 0 5px #ffe8b580,inset 0 0 0 6px #a2493277,0 3px #94633c,2px 7px 9px #37200c44}
+.home .routes button:after{background:#994630;box-shadow:none}
+.home nav .learn,.book button:not(.card),#modal section button:not(.primary,.close),.garden .back{
+ background:var(--crease),var(--stock);border-color:#85542e;color:#3e301f;
+ box-shadow:inset 0 0 0 3px #ffefc679,1px 3px #91592d,1px 6px 6px #46220344}
+.home nav .primary,.home .listen,button.gear,button.zoom,.garden aside,.book .presets,.book header button.active:not(.card),.book .presets button.active:not(.card){
+ background:var(--crease),var(--pine) var(--stock);background-blend-mode:normal,multiply;
+ color:#fff1cf;border-color:#483419;box-shadow:inset 0 0 0 3px #e7c78970,2px 5px 7px #391c0e55;text-shadow:0 1px #132916}
+.garden aside:not(.coach) h2,.action button.primary,.book .bookActions button.primary,#modal section button.primary,.result button.primary{
+ background:var(--crease),#a84331 var(--stock);background-blend-mode:normal,multiply;
+ border-color:#66341e;color:#fff2cf;box-shadow:inset 0 0 0 3px #ffdb9259,1px 4px 5px #3c211455;text-shadow:0 1px #492012}
+.book{background:url(assets/paper/album.png) center/100% 100%}
+.book header h1,.book .pages{color:#203d26}
+.team>i{background:var(--folio) left center/200% 100% border-box;border-color:transparent;box-shadow:1px 2px 3px #44220b77}
+
+/* The printed counters share the same badges in hand and above the bed. */
+.ribbon b img,.stats img{filter:drop-shadow(0 1px 1px #351b0db3)}
+.face .ribbon b em,.stats em{color:#392310;font-family:Georgia,serif;font-weight:700;text-shadow:0 1px #fff3cf}
+.face .ribbon b+b em{top:32%}
+.face .inset{background:var(--stock);border-color:#fff0c6}
+.card.chosen:after,.hand .card>strong,.bookLesson,#notice{
+ background:var(--crease),#264b34 var(--stock);background-blend-mode:normal,multiply;
+ border-color:#efd595;color:#fff3cc;text-shadow:0 1px #17251c;font-family:var(--letter)}
+.card.chosen:after{background-color:#a93f2d;border-radius:2px 2px 10px 10px}
+.hand .card>strong,#notice,.bookLesson{border-radius:5px 8px 4px 7px}
+.inspect>div,.inspect .close,#modal section input:not([type=range]){
+ background:var(--stock);color:#342712;border-color:#93603d;
+ box-shadow:inset 0 0 0 3px #fff0c180,0 3px 5px #2f1b1055;font-family:var(--letter)}
+#modal .volume,.garden .threshold,.garden .goal,.garden .tools small,.garden .hint,.garden .label.warn{font-family:var(--letter)}
+#modal .volume input,.garden .coach progress{accent-color:#a4412c}
+#modal .volume output,.garden .heading h1{color:#28442c}
+.garden aside .goal:after,.garden .turn:after{
+ background:linear-gradient(90deg,#f0bf61 var(--fill),#141e1677 var(--fill)),var(--stock);
+ background-blend-mode:multiply;box-shadow:0 1px #fff3bf55,inset 0 1px 2px #32160877}
+.garden .turn:after{background:linear-gradient(90deg,#407050 var(--fill),#c2a57144 var(--fill)),var(--stock);background-blend-mode:multiply}
+.garden aside .goal.met:after{background:#a4cb77 var(--stock);background-blend-mode:multiply}
+.garden .tools .tool.active,.garden .tools .tool:enabled:hover{
+ background:#fff0bd21;box-shadow:inset 3px 0 #f6d38b,inset 0 0 0 1px #efda9670}
+button.gear img,.zoom svg{filter:sepia(.25) drop-shadow(0 2px 1px #140f0880)}
+.garden .label.warn{color:#ffe3a4}
+.garden .marks .piece{filter:drop-shadow(0 2px 1px #351a0b99)}
+.garden .scenery{filter:sepia(.12) saturate(.91)}
+
+/* One creased paper square per affected cell. The button stays 46 by 45. */
+.foldMap{display:grid;place-items:center;width:46px;height:45px;flex:none;
+ background:var(--crease),var(--stock);border-radius:5px;
+ box-shadow:inset 0 0 0 1px #774225,inset 0 0 0 3px #ffe7ba;pointer-events:none}
+.foldMap i{--cell:#ce8621;width:10px;height:10px;display:block;
+ background:linear-gradient(45deg,#0002 49%,#fff3 50%),var(--cell);
+ box-shadow:-12px 0 var(--cell),12px 0 var(--cell);border-radius:1px}
+.foldMap.sun_column i{transform:rotate(90deg)}
+.foldMap.water_pattern i{--cell:#387c8b;box-shadow:-12px 0 var(--cell),12px 0 var(--cell),0 12px var(--cell),0 -12px var(--cell)}
+.garden .tools .rotate,.garden .tools .pattern{filter:drop-shadow(1px 2px 1px #1e180d80)}
+.garden .tools .rotate:disabled{filter:saturate(.35) brightness(.86)}
+/* Cloth bindings and letterpress labels. All three prints share an atlas. */
+:root{
+ --binding:url(assets/paper/bindings.png);
+ --vellum:var(--binding) 50% 50%/100% 300% no-repeat;
+ --gilt:var(--binding) 50% 0%/100% 300% no-repeat;
+ --madder:var(--binding) 50% 100%/100% 300% no-repeat;
+ --lift:0 2px #62411f,0 4px #412b18,2px 7px 7px #32190752;
+}
+body,button,input{font-family:var(--reading)}
+h1,h2,.home nav button,.garden .tool,.garden .turn,.action button,.book header h1,
+.book .bookActions button.primary,.home .signature,#modal section button,.book .pages,.result button{
+ font-family:var(--letter);font-weight:700}
+.book header h1,.result h1,#modal h1,.notes article h2,.garden .heading h1{
+ color:#29452c;text-shadow:0 1px #fff3ce,0 -1px #75481c38;letter-spacing:-.02em}
+.home .signature{letter-spacing:4px}
+.garden .goals .goal,.garden .threshold,.tools .tool b,.volume output,.stats em{font-variant-numeric:lining-nums tabular-nums}
+.garden .goals .goal,.garden .tools small,.garden .hint,.garden .threshold,.face .rules{font-family:var(--reading)}
+.face .rules{letter-spacing:-.055cqw}
+.garden .tools small{letter-spacing:.7px}
+.garden .tool,.garden aside h2,.bookLesson,#notice{color:#fff1ce;text-shadow:0 2px 1px #20190e}
+.garden .heading,.garden .turn,.garden .hint,.home nav .learn,.book button:not(.card),
+.garden .back,.result button,#modal section button:not(.primary),.inspect>div,.inspect .close,
+.garden .coach button:not(.primary),.slots>div{
+ background:var(--vellum);background-blend-mode:normal;color:#422911;border-color:#77512f;
+ border-radius:6px 4px 7px 5px;box-shadow:var(--lift);text-shadow:0 1px #fff1bf}
+.home nav .primary,.home .listen,.book header button.active:not(.card),.book .presets button.active:not(.card),
+.bookLesson,#notice,.hand .card>strong,#modal section button.active{
+ background:var(--gilt);background-blend-mode:normal;border-color:#4a351d;
+ color:#fff3cf;text-shadow:0 2px #25200d;box-shadow:var(--lift);border-radius:6px 5px 7px 4px}
+.garden .action button.primary,.book .bookActions button.primary,.result button.primary,
+#modal section button.primary,.garden .coach button.primary,.garden aside:not(.coach) h2{
+ background:var(--madder);background-blend-mode:normal;border-color:#642c18;
+ color:#fff4cd;text-shadow:0 2px 1px #551808;box-shadow:var(--lift);border-radius:4px 7px 5px 6px}
+.home nav .primary:before,.home nav .primary:after,.garden .heading:before,.garden .heading:after,
+.garden aside:not(.coach) h2:before,.garden aside:not(.coach) h2:after{display:none}
+.home .routes,.garden .result,#modal section{
+ background:var(--stock);border-color:#86613c;
+ box-shadow:inset 0 0 0 5px #ffe9b87d,inset 0 0 0 6px #9c412c97,inset 0 0 0 8px #ffebbe88,
+ inset 0 0 0 9px #9c412c55,inset 0 0 28px #8248124d,var(--lift)}
+.garden aside,.book .presets,button.gear,button.zoom{
+ background:var(--binding) center 5%/143% 430% no-repeat;background-blend-mode:normal;
+ border-color:#553719;box-shadow:inset 0 0 0 2px #e4bf76,inset 0 0 0 5px #1d341b,
+ inset 0 0 0 6px #dfbd6da6,inset 0 0 26px #16170794,var(--lift)}
+.garden aside{border-radius:7px 10px 6px 9px}
+.book .presets{border-radius:6px}
+.garden aside hr{background:none;border-top:1px dashed #ebce8a96;border-bottom:1px solid #0c1a0f8c}
+.garden .tools .tool:enabled:hover,.garden .tools .tool.active{
+ background:var(--vellum);color:#3b2819;border-radius:4px;text-shadow:0 1px #fff4cd;
+ box-shadow:1px 3px 3px #1d180eaa}
+.garden .tools .tool:is(:enabled:hover,.active) b{color:#702a1a;text-shadow:none}
+.garden .tool .token,#cursor .token{filter:drop-shadow(-1px -1px #ffedbba6) drop-shadow(1px 2px #412512) drop-shadow(1px 3px 2px #16150980)}
+.garden .tools .tool:disabled{opacity:.78;filter:sepia(.28) saturate(.66)}
+.garden .tools .tool span:not(.piece){pointer-events:none}
+.garden .goals .goal.met{color:#d3ea98}
+.garden .goals .goal:after,.garden .turn:after{border-radius:1px 4px 2px 1px}
+.garden .marks,.garden .label,.stats em,.face .ribbon b em{font-family:var(--reading)}
+#modal .notes article{border-top:1px dashed #9b6939}
+#modal .notes article h2,.garden .coach h2{font-family:var(--letter)}
+#modal .volume input{accent-color:#874027}
+#modal .volume output{font-family:var(--letter)}
+#modal section input:not([type=range]){border:1px solid #8e633f;box-shadow:inset 1px 3px 6px #5b311e44}
+.practicing .lessonTarget:not(.tile){outline:4px solid #ffda68;outline-offset:3px}
+button:focus-visible{outline:3px solid #ffda68;outline-offset:3px}
+
+/* Plant name first, taxonomy second. The stat badges retain their footprint. */
+.face .species{position:absolute;left:5.8%;right:5.8%;top:2.8%;height:9.3%;padding:0;
+ color:#882e1c;text-align:center;line-height:1;letter-spacing:normal}
+.face .species svg{display:block;height:100%;margin:auto;overflow:visible;
+ filter:drop-shadow(0 .38cqw .08cqw #fff3ca)}
+.face>i{position:absolute;inset:12.1% 3% auto;text-align:center;
+ color:#47301c;font:italic 5.35cqw/1.05 Georgia,serif;white-space:nowrap;letter-spacing:-.08cqw}
+.face .ribbon{background:var(--crease),#e7ce9a var(--stock);background-blend-mode:normal,soft-light;
+ border-block:.45cqw solid #98623899;box-shadow:0 .65cqw .7cqw #59361145;
+ color:#614932;font:italic 4.8cqw/1 Georgia,serif;text-transform:none;
+ text-shadow:none;letter-spacing:.08cqw}
+.face .ribbon b{font-style:normal}
+
+/* Move only the upper cloud in the 1600 x 900 print. Use a matching
+   strip of sky from the same height to clear the space above the roof. */
+.titleSky:before,.titleSky:after{
+ content:"";position:absolute;top:0;width:258px;height:108px;
+ pointer-events:none;background:url("assets/paper/almanac.png") no-repeat;
+ background-size:1600px auto;
+ mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent),
+            linear-gradient(#000 84%,transparent 100%);
+ mask-composite:intersect;
+}
+.titleSky:before{left:20px;background-position:-790px 0}
+.titleSky:after{left:790px;background-position:-20px 0}
+.home .arcadeSticker{
+ position:absolute;top:22px;left:26px;width:130px;transform:rotate(-4deg);
+ pointer-events:none;opacity:.92;
+}
+.arcadeSticker img{display:block;width:100%;height:auto}
