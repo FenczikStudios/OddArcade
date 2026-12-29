@@ -1090,11 +1090,11 @@ function flash(x,y,enemy=false){
  lights.push({x,y,end:time+.105,enemy});
 }
 // Quick attack and a long, smooth return. Only the struck actor uses this clock.
-function pulse(t){
+function impactPulse(t){
  if(!(t>0&&t<1))return 0;
  return t<.18?1-(1-t/.18)**2:((1-t)/.82)**2
 }
-function flinch(f){return pulse((time-f.reactAt)/.135)}
+function flinch(f){return impactPulse((time-f.reactAt)/.135)}
 function blast(){
  const rapid=p.mod===2;
  tone(rapid?196:155,34,rapid?.112:.21,rapid?.115:.19);
@@ -1130,7 +1130,7 @@ function jimPose(){
  const i=air?clamp(Math.floor((p.vy+910)/92),0,19)+(d>0?20:0):rest?frame:idle?16:walk?cycle(phase*2/3+.5,16):cycle(phase*2+.5,48);
  const [hip,tilt,stretch=1]=air?[78,0]:rest?[78,pitch,1+breath*.018]:walk?walkKeys[i]:strideKeys[i%24];
  
- const hit=Math.round(clamp((p.immune-(run.outfit===2?1.46:1.16))/.24,0,1)*6)/6,kick=p.firedAt==null?0:pulse((time-p.firedAt)/p.kickSpan)*(p.mod===2?.67:1);
+ const hit=Math.round(clamp((p.immune-(run.outfit===2?1.46:1.16))/.24,0,1)*6)/6,kick=p.firedAt==null?0:impactPulse((time-p.firedAt)/p.kickSpan)*(p.mod===2?.67:1);
  const land=p.ground&&p.land>time?sin(pi*(p.land-time)/.095):0;
  const swingKey=[0,-.52,-1.12,-.48,.31,.94,1.12,1,.75,.51,.21,.08,0][Math.round((.36-p.slam)/.03)]||0;
  const lean=knee()*4+(p.mod&&d===-1?-7:0)+10*swingKey+(air?9:idle?3:walk?7:16)+tilt-22*hit-4*kick+5*land;
@@ -1412,7 +1412,7 @@ function collapse(f){
 }
 // Pivot at the feet. Let the attack finish even when a bullet connects.
 function recoilBeat(f){
- const v=flinch(f)*.046+pulse(1-f.flash/(f.kind>=9?.22:.16))*.035;
+ const v=flinch(f)*.046+impactPulse(1-f.flash/(f.kind>=9?.22:.16))*.035;
  if(v)c.transform(1+v*.48,0,-v,1-v,0,0)
 }
 const hullHeights={pilot:[[160,169,166,253],[185,186,185,151],[318,318,322,289]],
@@ -2704,7 +2704,7 @@ function pilot(dt){
 function piratePose(e){
  const k=e.k,w=[111,108,150,336,79][k],phase=Math.floor(e.t*12);
  c.save();c.translate(e.x,e.y);
- if(e.flash>time){const kick=pulse(1-(e.flash-time)/.14),pressure=kick*.032;c.translate(kick*(k===3?4:7),0);c.scale(1-pressure,1+pressure)}
+ if(e.flash>time){const kick=impactPulse(1-(e.flash-time)/.14),pressure=kick*.032;c.translate(kick*(k===3?4:7),0);c.scale(1-pressure,1+pressure)}
  if(e.flash>time+.09)c.filter='brightness(1.35)';
  if(mission===5&&k===3){
   c.rotate(e.bank||0);
